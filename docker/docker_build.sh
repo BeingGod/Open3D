@@ -83,7 +83,7 @@ CCACHE_VERSION=4.3
 CMAKE_VERSION=cmake-3.20.6-linux-x86_64
 CMAKE_VERSION_AARCH64=cmake-3.20.6-linux-aarch64
 CUDA_VERSION=11.7.1-cudnn8
-PADDLE_CUDA_VERSION=cuda11.8-cudnn8.6-trt8.5
+PADDLE_CUDA_VERSION=cuda12.6-cudnn9.5
 
 print_usage_and_exit_docker_build() {
     echo "$__usage_docker_build"
@@ -225,7 +225,7 @@ cuda_wheel_build() {
 }
 
 paddle_cuda_wheel_build() {
-    BASE_IMAGE=registry.baidubce.com/paddlepaddle/paddle:3.0.0b1-gpu-${PADDLE_CUDA_VERSION}
+    BASE_IMAGE=paddlepaddle/paddle:3.1.0-gpu-${PADDLE_CUDA_VERSION}
     BUILD_PADDLE_OPS=ON
 
     options="$(echo "$@" | tr ' ' '|')"
@@ -254,7 +254,7 @@ paddle_cuda_wheel_build() {
         --build-arg PYTHON_VERSION="${PYTHON_VERSION}" \
         --build-arg BUILD_PADDLE_OPS="${BUILD_PADDLE_OPS}" \
         -t open3d-ci:wheel \
-        -f docker/Dockerfile.paddle .
+        -f docker/Dockerfile.paddle . 
     popd
 
     python_package_dir=/root/Open3D/build/lib/python_package

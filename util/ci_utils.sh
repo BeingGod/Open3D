@@ -52,14 +52,14 @@ install_python_dependencies() {
         python -m pip install -U -r python/requirements_test.txt
     fi
     if [[ "with-cuda" =~ ^($options)$ ]]; then
-        PADDLE_GLNX=paddlepaddle-gpu
-        PADDLE_GLNX_PIP_INDEX=https://www.paddlepaddle.org.cn/packages/nightly/cu118/
+        PADDLE_GLNX="paddlepaddle-gpu==3.1.1"
+        PADDLE_GLNX_PIP_INDEX=https://www.paddlepaddle.org.cn/packages/stable/cu126/
         TF_ARCH_NAME=tensorflow
         TF_ARCH_DISABLE_NAME=tensorflow-cpu
         TORCH_GLNX="torch==$TORCH_CUDA_GLNX_VER"
     else
-        PADDLE_GLNX=paddlepaddle
-        PADDLE_GLNX_PIP_INDEX=https://www.paddlepaddle.org.cn/packages/nightly/cpu/
+        PADDLE_GLNX="paddlepaddle==3.1.1"
+        PADDLE_GLNX_PIP_INDEX=https://www.paddlepaddle.org.cn/packages/stable/cpu/
         TF_ARCH_NAME=tensorflow-cpu
         TF_ARCH_DISABLE_NAME=tensorflow
         TORCH_GLNX="torch==$TORCH_CPU_GLNX_VER"
